@@ -116,4 +116,9 @@ details p{color:var(--mute);padding-bottom:16px;font-size:16px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;transition:none!important}}
 .label{display:block;font-weight:700;font-size:15px;margin-bottom:7px}
 .gender-chips{margin-bottom:0}
-.field.invalid .gchip{border-color:#ff6b7a}
+.gpick{display:inline-flex;margin:0;cursor:pointer;position:relative}
+.gpick input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.gpick .chip{display:inline-block;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:background .12s,border-color .12s}
+.gpick input:checked + .chip{background:var(--lime);color:#10130a;border-color:var(--lime)}
+.gpick input:focus-visible + .chip{outline:3px solid var(--lime);outline-offset:2px}
+.field.invalid .gpick .chip{border-color:#ff6b7a}
