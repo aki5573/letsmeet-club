@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 
@@ -183,8 +183,8 @@
 
         <!-- honeypot: real people never see or fill this -->
         <div class="hp" aria-hidden="true">
-          <label for="website">Website</label>
-          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+          <label for="website">Leave this empty</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore data-form-type="other">
         </div>
 
         <p class="consent">🔒 Your details are used only to organise meetups and are never shared publicly.</p>
@@ -200,8 +200,8 @@
       </div>
       <div class="result" id="dupe" hidden tabindex="-1">
         <div class="big">🤍</div>
-        <h3>You're already on the list</h3>
-        <p>We already have your details. We'll reach out before the first meetup.</p>
+        <h3>You're already signed up with this email</h3>
+        <p>This email is already on our list, so we didn't add it again. We'll reach out before the first meetup. 🤍</p>
       </div>
     </div>
   </section>
@@ -228,6 +228,6 @@
   <p class="small">Letsmeet Club · Delhi NCR · More cities soon</p>
 </footer>
 
-<script src="js/app.js?v=3"></script>
+<script src="js/app.js?v=4"></script>
 </body>
 </html>
