@@ -43,12 +43,12 @@
 
   function updateChips() {
     var parts = lf.value.split(/[,\n]/).map(function (s) { return s.trim().toLowerCase(); });
-    document.querySelectorAll(".chip").forEach(function (c) {
+    document.querySelectorAll(".chip[data-v]").forEach(function (c) {
       c.classList.toggle("on", parts.indexOf(c.dataset.v.toLowerCase()) > -1);
     });
     count.textContent = lf.value.length;
   }
-  document.querySelectorAll(".chip").forEach(function (c) {
+  document.querySelectorAll(".chip[data-v]").forEach(function (c) {
     c.addEventListener("click", function () {
       var v = c.dataset.v;
       var parts = lf.value.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
@@ -61,18 +61,13 @@
   });
   lf.addEventListener("input", updateChips);
 
-  var genderInput = document.getElementById("gender");
-  document.querySelectorAll(".gchip").forEach(function (c) {
-    c.addEventListener("click", function () {
-      var on = genderInput.value === c.dataset.g;
-      genderInput.value = on ? "" : c.dataset.g; // tap again to clear
-      document.querySelectorAll(".gchip").forEach(function (g) {
-        var sel = g.dataset.g === genderInput.value;
-        g.classList.toggle("on", sel);
-        g.setAttribute("aria-checked", sel ? "true" : "false");
-      });
-      setErr("gender", "");
-    });
+  var genderRadios = form.querySelectorAll('input[name="gender"]');
+  function chosenGender() {
+    for (var i = 0; i < genderRadios.length; i++) if (genderRadios[i].checked) return genderRadios[i].value;
+    return "";
+  }
+  genderRadios.forEach(function (r) {
+    r.addEventListener("change", function () { setErr("gender", ""); });
   });
 
   function values() {
@@ -80,7 +75,7 @@
     return {
       name: form.name.value.trim(),
       location: location,
-      gender: genderInput.value,
+      gender: chosenGender(),
       email: form.email.value.trim(),
       dob: dob.value,
       looking_for: lf.value.trim(),
@@ -129,7 +124,7 @@
     var bad = validate(v);
     if (bad) {
       var el = bad === "location" ? loc : form.elements[bad];
-      if (bad === "gender") el = document.querySelector(".gchip");
+      if (bad === "gender") el = genderRadios[0];
       if (bad === "location" && loc.value === "__other") el = locOther;
       if (el) el.focus();
       return;
