@@ -114,3 +114,6 @@ details p{color:var(--mute);padding-bottom:16px;font-size:16px}
   .form-card{padding:40px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;transition:none!important}}
+.label{display:block;font-weight:700;font-size:15px;margin-bottom:7px}
+.gender-chips{margin-bottom:0}
+.field.invalid .gchip{border-color:#ff6b7a}
