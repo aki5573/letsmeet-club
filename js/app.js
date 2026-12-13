@@ -61,11 +61,26 @@
   });
   lf.addEventListener("input", updateChips);
 
+  var genderInput = document.getElementById("gender");
+  document.querySelectorAll(".gchip").forEach(function (c) {
+    c.addEventListener("click", function () {
+      var on = genderInput.value === c.dataset.g;
+      genderInput.value = on ? "" : c.dataset.g; // tap again to clear
+      document.querySelectorAll(".gchip").forEach(function (g) {
+        var sel = g.dataset.g === genderInput.value;
+        g.classList.toggle("on", sel);
+        g.setAttribute("aria-checked", sel ? "true" : "false");
+      });
+      setErr("gender", "");
+    });
+  });
+
   function values() {
     var location = loc.value === "__other" ? locOther.value.trim() : loc.value;
     return {
       name: form.name.value.trim(),
       location: location,
+      gender: genderInput.value,
       email: form.email.value.trim(),
       dob: dob.value,
       looking_for: lf.value.trim(),
@@ -76,9 +91,10 @@
   function validate(v) {
     var bad = null;
     function fail(k, t) { setErr(k, t); if (!bad) bad = k; }
-    ["name", "location", "email", "dob", "looking_for"].forEach(function (k) { setErr(k, ""); });
+    ["name", "location", "gender", "email", "dob", "looking_for"].forEach(function (k) { setErr(k, ""); });
     if (!v.name) fail("name", "Please tell us your name.");
     if (!v.location) fail("location", loc.value === "__other" ? "Please tell us your area or city." : "Please choose your area.");
+    if (!v.gender) fail("gender", "Please choose your gender.");
     if (!v.email) fail("email", "Please enter your email.");
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email)) fail("email", "That email doesn't look right. Please check it.");
     if (!v.dob) fail("dob", "Please enter your date of birth.");
@@ -113,6 +129,7 @@
     var bad = validate(v);
     if (bad) {
       var el = bad === "location" ? loc : form.elements[bad];
+      if (bad === "gender") el = document.querySelector(".gchip");
       if (bad === "location" && loc.value === "__other") el = locOther;
       if (el) el.focus();
       return;
