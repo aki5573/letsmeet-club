@@ -138,9 +138,10 @@
       body: JSON.stringify(v),
       signal: ctl ? ctl.signal : undefined
     }).then(function (r) {
-      return r.json().catch(function () { return { ok: false, error: "Unexpected response from the server." }; });
-    }).then(function (j) {
-      if (j && j.ok) { done(j.duplicate ? "dupe" : "success"); }
+      return r.json().catch(function () { return { ok: false, error: "Unexpected response from the server." }; }).then(function (j) { return { r: r, j: j }; });
+    }).then(function (res) {
+      var r = res.r, j = res.j;
+      if (r.ok && j && j.ok === true) { done(j.duplicate === true ? "dupe" : "success"); }
       else { showMsg((j && j.error) || "Something went wrong. Please try again."); }
     }).catch(function () {
       showMsg("We couldn't reach the server. Please check your connection and try again.");
