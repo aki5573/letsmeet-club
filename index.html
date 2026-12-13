@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 
@@ -149,12 +149,9 @@
         <div class="field">
           <span class="label" id="genderLabel">Gender</span>
           <div class="chips gender-chips" role="radiogroup" aria-labelledby="genderLabel">
-            <button type="button" class="chip gchip" role="radio" aria-checked="false" data-g="Woman">👩 Woman</button>
-            <button type="button" class="chip gchip" role="radio" aria-checked="false" data-g="Man">👨 Man</button>
-            <button type="button" class="chip gchip" role="radio" aria-checked="false" data-g="Non-binary">🌈 Non-binary</button>
-            <button type="button" class="chip gchip" role="radio" aria-checked="false" data-g="Prefer not to say">Prefer not to say</button>
+            <label class="gpick"><input type="radio" name="gender" value="Male"><span class="chip">👨 Male</span></label>
+            <label class="gpick"><input type="radio" name="gender" value="Female"><span class="chip">👩 Female</span></label>
           </div>
-          <input type="hidden" id="gender" name="gender" value="">
           <p class="err" data-for="gender"></p>
         </div>
 
@@ -231,6 +228,6 @@
   <p class="small">Letsmeet Club · Delhi NCR · More cities soon</p>
 </footer>
 
-<script src="js/app.js"></script>
+<script src="js/app.js?v=3"></script>
 </body>
 </html>
