@@ -75,6 +75,7 @@
     return {
       name: form.name.value.trim(),
       location: location,
+      locality: form.locality.value.trim(),
       gender: chosenGender(),
       email: form.email.value.trim(),
       dob: dob.value,
@@ -86,9 +87,11 @@
   function validate(v) {
     var bad = null;
     function fail(k, t) { setErr(k, t); if (!bad) bad = k; }
-    ["name", "location", "gender", "email", "dob", "looking_for"].forEach(function (k) { setErr(k, ""); });
+    ["name", "location", "locality", "gender", "email", "dob", "looking_for"].forEach(function (k) { setErr(k, ""); });
     if (!v.name) fail("name", "Please tell us your name.");
     if (!v.location) fail("location", loc.value === "__other" ? "Please tell us your area or city." : "Please choose your area.");
+    if (!v.locality) fail("locality", "Please type your locality, e.g. Dwarka, Rohini or Saket.");
+    else if (v.locality.length > 80) fail("locality", "Locality is too long (max 80 characters).");
     if (!v.gender) fail("gender", "Please choose your gender.");
     if (!v.email) fail("email", "Please enter your email.");
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email)) fail("email", "That email doesn't look right. Please check it.");
@@ -151,7 +154,7 @@
     });
   });
 
-  ["name", "email", "dob"].forEach(function (k) {
+  ["name", "locality", "email", "dob"].forEach(function (k) {
     form.elements[k].addEventListener("input", function () { setErr(k, ""); });
   });
   locOther.addEventListener("input", function () { setErr("location", ""); });
