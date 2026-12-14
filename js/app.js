@@ -90,7 +90,7 @@
     ["name", "location", "locality", "gender", "email", "dob", "looking_for"].forEach(function (k) { setErr(k, ""); });
     if (!v.name) fail("name", "Please tell us your name.");
     if (!v.location) fail("location", loc.value === "__other" ? "Please tell us your area or city." : "Please choose your area.");
-    if (!v.locality) fail("locality", "Please type your locality, e.g. Dwarka, Rohini or Saket.");
+    if (!v.locality) fail("locality", "Please type your locality, e.g. Rohini or Saket.");
     else if (v.locality.length > 80) fail("locality", "Locality is too long (max 80 characters).");
     if (!v.gender) fail("gender", "Please choose your gender.");
     if (!v.email) fail("email", "Please enter your email.");
