@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
 
@@ -133,7 +133,6 @@
           <label for="location">Your area</label>
           <select id="location" name="location" required>
             <option value="" selected disabled>Choose your area</option>
-            <option>Dwarka</option>
             <option>West Delhi</option>
             <option>East Delhi</option>
             <option>North Delhi</option>
@@ -147,10 +146,16 @@
         </div>
 
         <div class="field">
+          <label for="locality">Locality</label>
+          <input id="locality" name="locality" type="text" autocomplete="address-level3" maxlength="80" placeholder="e.g. Dwarka, Rohini, Saket" required>
+          <p class="err" data-for="locality"></p>
+        </div>
+
+        <div class="field">
           <span class="label" id="genderLabel">Gender</span>
           <div class="chips gender-chips" role="radiogroup" aria-labelledby="genderLabel">
-            <label class="gpick"><input type="radio" name="gender" value="Male"><span class="chip">👨 Male</span></label>
-            <label class="gpick"><input type="radio" name="gender" value="Female"><span class="chip">👩 Female</span></label>
+            <label class="gpick"><input type="radio" name="gender" value="Male" required><span class="chip">👨 Male</span></label>
+            <label class="gpick"><input type="radio" name="gender" value="Female" required><span class="chip">👩 Female</span></label>
           </div>
           <p class="err" data-for="gender"></p>
         </div>
@@ -218,6 +223,7 @@
       <details><summary>Will my details be public?</summary><p>No. Your details are used only to organise meetups and are never shared publicly.</p></details>
       <details><summary>What happens after I sign up?</summary><p>We'll reach out by email before the first meetup. Members are approved before joining a group meetup.</p></details>
     </div>
+    <p class="contact">Still have a question? Email us at <a href="mailto:letsmeet.club@yahoo.com">letsmeet.club@yahoo.com</a> 💌</p>
   </section>
 
 </main>
@@ -226,8 +232,9 @@
   <img src="assets/logo-192.png" alt="Letsmeet Club logo" width="56" height="56">
   <p class="tag">Safe · Respectful · Pressure-free 🤍</p>
   <p class="small">Letsmeet Club · Delhi NCR · More cities soon</p>
+  <p class="small contact-foot">✉️ <a href="mailto:letsmeet.club@yahoo.com">letsmeet.club@yahoo.com</a></p>
 </footer>
 
-<script src="js/app.js?v=4"></script>
+<script src="js/app.js?v=5"></script>
 </body>
 </html>
