@@ -70,6 +70,14 @@
     r.addEventListener("change", function () { setErr("gender", ""); });
   });
 
+  function normInsta(s) {
+    s = (s || "").trim();
+    s = s.replace(/^(https?:\/\/)?(www\.|m\.)?instagram\.com\//i, "");
+    s = s.split(/[\/?#]/)[0];
+    s = s.replace(/^@+/, "").trim();
+    return s;
+  }
+
   function values() {
     var location = loc.value === "__other" ? locOther.value.trim() : loc.value;
     return {
@@ -78,6 +86,8 @@
       locality: form.locality.value.trim(),
       gender: chosenGender(),
       email: form.email.value.trim(),
+      instagram: normInsta(form.instagram.value),
+      occupation: form.occupation.value.trim(),
       dob: dob.value,
       looking_for: lf.value.trim(),
       website: form.website.value
@@ -87,7 +97,7 @@
   function validate(v) {
     var bad = null;
     function fail(k, t) { setErr(k, t); if (!bad) bad = k; }
-    ["name", "location", "locality", "gender", "email", "dob", "looking_for"].forEach(function (k) { setErr(k, ""); });
+    ["name", "location", "locality", "gender", "email", "instagram", "occupation", "dob", "looking_for"].forEach(function (k) { setErr(k, ""); });
     if (!v.name) fail("name", "Please tell us your name.");
     if (!v.location) fail("location", loc.value === "__other" ? "Please tell us your area or city." : "Please choose your area.");
     if (!v.locality) fail("locality", "Please type your locality, e.g. Rohini or Saket.");
@@ -95,6 +105,10 @@
     if (!v.gender) fail("gender", "Please choose your gender.");
     if (!v.email) fail("email", "Please enter your email.");
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email)) fail("email", "That email doesn't look right. Please check it.");
+    if (!v.instagram) fail("instagram", "Please enter your Instagram handle.");
+    else if (!/^[A-Za-z0-9._]{1,30}$/.test(v.instagram)) fail("instagram", "That doesn't look like an Instagram handle. Use only letters, numbers, periods and underscores.");
+    if (!v.occupation) fail("occupation", "Please enter your occupation.");
+    else if (v.occupation.length > 80) fail("occupation", "Occupation is too long (max 80 characters).");
     if (!v.dob) fail("dob", "Please enter your date of birth.");
     else {
       var a = age(v.dob);
@@ -154,7 +168,7 @@
     });
   });
 
-  ["name", "locality", "email", "dob"].forEach(function (k) {
+  ["name", "locality", "email", "instagram", "occupation", "dob"].forEach(function (k) {
     form.elements[k].addEventListener("input", function () { setErr(k, ""); });
   });
   locOther.addEventListener("input", function () { setErr("location", ""); });
