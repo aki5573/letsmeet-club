@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=8">
 </head>
 <body>
 
@@ -166,6 +166,19 @@
         </div>
 
         <div class="field">
+          <label for="instagram">Instagram Handle</label>
+          <input id="instagram" name="instagram" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="120" placeholder="@yourhandle" required>
+          <p class="hint">Used to verify your profile.</p>
+          <p class="err" data-for="instagram"></p>
+        </div>
+
+        <div class="field">
+          <label for="occupation">Occupation</label>
+          <input id="occupation" name="occupation" type="text" autocomplete="organization-title" maxlength="80" placeholder="e.g. Teacher, Software engineer" required>
+          <p class="err" data-for="occupation"></p>
+        </div>
+
+        <div class="field">
           <label for="dob">Date of birth</label>
           <input id="dob" name="dob" type="date" autocomplete="bday" min="1900-01-01" required>
           <p class="hint">You must be 18 or older to join.</p>
@@ -234,6 +247,6 @@
   <p class="small contact-foot">✉️ <a href="mailto:letsmeet.club@yahoo.com">letsmeet.club@yahoo.com</a></p>
 </footer>
 
-<script src="js/app.js?v=6"></script>
+<script src="js/app.js?v=8"></script>
 </body>
 </html>
